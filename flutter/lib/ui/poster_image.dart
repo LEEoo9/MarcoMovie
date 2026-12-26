@@ -165,13 +165,13 @@ class PosterLoader {
   static const int _maxMemoryBytes = 112 * 1024 * 1024;
   static const int _maxPrivateMemoryBytes = 32 * 1024 * 1024;
   static const int _defaultMaxDiskBytes = 100 * 1024 * 1024;
-  static const int _maxConcurrent = 32;
+  static const int _maxConcurrent = 8;
 
   static HttpClient _buildDefaultClient() {
     final c = HttpClient()
       ..connectionTimeout = const Duration(milliseconds: 4500)
       ..idleTimeout = const Duration(seconds: 25)
-      ..maxConnectionsPerHost = 18
+      ..maxConnectionsPerHost = 6
       ..userAgent = null
       ..autoUncompress = true
       ..findProxy = WindowsSystemProxy.findProxyWithDirectFallback;
@@ -314,7 +314,7 @@ class PosterLoader {
         cb();
       }
     }
-    cacheRevision.value++;
+    // Perf: per-key listeners only; no global cacheRevision broadcast.
   }
 
   static void addKeyListener(String key, VoidCallback listener) {
@@ -5486,7 +5486,7 @@ class PosterLoader {
         cb();
       }
     }
-    cacheRevision.value++;
+    // Perf: per-key listeners only; no global cacheRevision broadcast.
   }
 
   /// Builds an ordered list of `(url, headers)` attempts for one poster.
@@ -6571,13 +6571,18 @@ class _PosterImageState extends State<PosterImage>
             (constraints.maxWidth.isFinite && constraints.maxWidth >= 210) ||
             (constraints.maxHeight.isFinite && constraints.maxHeight >= 260);
         int? cacheWidth;
-        if (isIosPoster) {
+        if (isIosPoster || isLargeSurface) {
+          // Perf (OHOS/Android): large surfaces must downsample too instead
+          // of decoding full-size originals; cap hero decode at 1440px.
           cacheWidth = PosterLoader.resolveIosDecodeWidth(
             maxWidth: constraints.maxWidth,
             maxHeight: constraints.maxHeight,
             devicePixelRatio: dpr,
             isHeroOrStrictHd: widget.strictHighRes,
           );
+          if (!isIosPoster && cacheWidth != null && cacheWidth > 1440) {
+            cacheWidth = 1440;
+          }
         } else if (!isLargeSurface &&
             constraints.maxWidth.isFinite &&
             constraints.maxWidth > 0) {
@@ -6586,15 +6591,13 @@ class _PosterImageState extends State<PosterImage>
               ? constraints.maxHeight * 0.72
               : constraints.maxWidth;
           final px = (effectiveWidth * dpr).ceil();
-          cacheWidth = ((px + 179) ~/ 180) * 180;
+          cacheWidth = ((px + 119) ~/ 120) * 120;
         }
-        final ImageProvider provider = (!isIosPoster && isLargeSurface)
-            ? MemoryImage(bytes)
-            : ResizeImage.resizeIfNeeded(
-                cacheWidth,
-                null,
-                MemoryImage(bytes),
-              );
+        final ImageProvider provider = ResizeImage.resizeIfNeeded(
+          cacheWidth,
+          null,
+          MemoryImage(bytes),
+        );
         final img = Image(
           image: provider,
           fit: widget.fit,
@@ -6607,10 +6610,15 @@ class _PosterImageState extends State<PosterImage>
               ? (widget.strictHighRes
                     ? FilterQuality.high
                     : FilterQuality.medium)
-              : (isLargeSurface ? FilterQuality.high : FilterQuality.medium),
+              : (isLargeSurface ? FilterQuality.medium : FilterQuality.low),
           errorBuilder: (_, __, ___) => widget.placeholder,
         );
-        if (_loadedSync || !widget.fadeIn) {
+        final isScrolling = Scrollable.maybeOf(context)
+                ?.position
+                .isScrollingNotifier
+                .value ??
+            false;
+        if (_loadedSync || !widget.fadeIn || isScrolling) {
           return img;
         }
         return TweenAnimationBuilder<double>(
@@ -7076,21 +7084,19 @@ class _LandscapePosterImageState extends State<LandscapePosterImage>
     super.build(context);
     final bytes = _landscapeBytes;
     if (bytes != null) {
-      final isIosPoster = !kIsWeb &&
-          !OhosRuntime.isOhos &&
-          defaultTargetPlatform == TargetPlatform.iOS;
-      final Widget img = isIosPoster
-          ? LayoutBuilder(
-              builder: (ctx, constraints) {
+      final Widget img = LayoutBuilder(
+        builder: (ctx, constraints) {
                 final dpr = (MediaQuery.maybeDevicePixelRatioOf(ctx) ?? 2.0)
                     .clamp(1.25, 3.0);
-                final cacheW = PosterLoader.resolveIosDecodeWidth(
+                final resolvedW = PosterLoader.resolveIosDecodeWidth(
                   maxWidth: constraints.maxWidth,
                   maxHeight: constraints.maxHeight,
                   devicePixelRatio: dpr,
                   isHeroOrStrictHd: true,
                   isLandscape: true,
                 );
+                final cacheW =
+                    (resolvedW != null && resolvedW > 1440) ? 1440 : resolvedW;
                 return Image(
                   image: ResizeImage.resizeIfNeeded(
                     cacheW,
@@ -7103,18 +7109,9 @@ class _LandscapePosterImageState extends State<LandscapePosterImage>
                   isAntiAlias: true,
                   filterQuality: FilterQuality.medium,
                   errorBuilder: (_, __, ___) => _buildFallback(),
-                );
-              },
-            )
-          : Image(
-              image: MemoryImage(bytes),
-              fit: widget.fit,
-              alignment: widget.alignment,
-              gaplessPlayback: true,
-              isAntiAlias: true,
-              filterQuality: FilterQuality.high,
-              errorBuilder: (_, __, ___) => _buildFallback(),
-            );
+          );
+        },
+      );
       if (_loadedSync) return img;
       return TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0.0, end: 1.0),
