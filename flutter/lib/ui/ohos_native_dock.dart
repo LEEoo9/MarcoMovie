@@ -51,7 +51,7 @@ class OhosNativeDock extends StatefulWidget {
 
 class _OhosNativeDockState extends State<OhosNativeDock>
     with WidgetsBindingObserver {
-  static const _channel = MethodChannel('com.pilipala.marcomovie/ohos_dock');
+  static const _channel = MethodChannel('com.pilipala.marcomovie.perf/ohos_dock');
   static const _timeout = Duration(seconds: 2);
   static int _sequence = 0;
   static _OhosNativeDockState? _owner;

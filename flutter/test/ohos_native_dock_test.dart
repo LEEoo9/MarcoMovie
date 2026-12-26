@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:marco_movie/ui/ohos_mobile_controls.dart';
 import 'package:marco_movie/ui/ohos_native_dock.dart';
 
-const channel = MethodChannel('com.pilipala.marcomovie/ohos_dock');
+const channel = MethodChannel('com.pilipala.marcomovie.perf/ohos_dock');
 final messenger =
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

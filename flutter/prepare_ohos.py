@@ -254,7 +254,7 @@ def sync_ohos_version(project_root: Path = ROOT) -> tuple[str, int]:
     else:
         doc = {"app": {}}
     app_obj = doc.setdefault("app", {})
-    app_obj["bundleName"] = "com.pilipala.marcomovie"
+    app_obj["bundleName"] = "com.pilipala.marcomovie.perf"
     app_obj["vendor"] = "Pilipala"
     app_obj["versionCode"] = version_code
     app_obj["versionName"] = version_name
@@ -535,7 +535,7 @@ def verify_hap_package(
         mod_info = module_doc.get("module") or {}
 
         bundle_name = str(app_info.get("bundleName") or "")
-        if bundle_name != "com.pilipala.marcomovie":
+        if bundle_name != "com.pilipala.marcomovie.perf":
             raise ValueError(f"Unexpected bundleName in HAP: {bundle_name!r}")
 
         version_name = str(app_info.get("versionName") or "")
@@ -579,7 +579,7 @@ def verify_hap_package(
         abc = zf.read(abc_path)
         if not abc.startswith(b"PANDA\0\0\0"):
             raise ValueError(f"Invalid Ark bytecode in HAP: {abc_path}")
-        dock_symbols = ("com.pilipala.marcomovie/ohos_dock", "barFloatingStyle")
+        dock_symbols = ("com.pilipala.marcomovie.perf/ohos_dock", "barFloatingStyle")
         for symbol in dock_symbols:
             if (symbol.encode("ascii") + b"\0") not in abc:
                 raise ValueError(f"HAP compiled native Dock is missing {symbol}")

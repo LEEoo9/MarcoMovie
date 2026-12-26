@@ -14,7 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const av = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+  const av = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   setUp(() {

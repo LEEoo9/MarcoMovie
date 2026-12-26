@@ -281,7 +281,7 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     PackageInfo.setMockInitialValues(
       appName: 'Marco Movie',
-      packageName: 'com.pilipala.marcomovie.test',
+      packageName: 'com.pilipala.marcomovie.perf.test',
       version: '0.5.34',
       buildNumber: '84',
       buildSignature: '',

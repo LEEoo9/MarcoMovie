@@ -353,7 +353,7 @@ void main() {
     IosLiquidGlassBridge.setReduceTransparencyForTest(false);
     PackageInfo.setMockInitialValues(
       appName: 'Marco Movie',
-      packageName: 'com.pilipala.marcomovie',
+      packageName: 'com.pilipala.marcomovie.perf',
       version: '0.7.6',
       buildNumber: '99',
       buildSignature: '',

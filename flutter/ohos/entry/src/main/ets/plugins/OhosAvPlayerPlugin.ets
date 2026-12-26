@@ -19,8 +19,8 @@ import {
   normalizeHeadersCaseInsensitive
 } from './OhosDynamicBridge';
 
-const METHOD_CHANNEL_NAME: string = 'com.pilipala.marcomovie/ohos_avplayer';
-const EVENT_CHANNEL_PREFIX: string = 'com.pilipala.marcomovie/ohos_avplayer/events/';
+const METHOD_CHANNEL_NAME: string = 'com.pilipala.marcomovie.perf/ohos_avplayer';
+const EVENT_CHANNEL_PREFIX: string = 'com.pilipala.marcomovie.perf/ohos_avplayer/events/';
 
 class AvPlayerEventStreamHandler implements StreamHandler {
   private sink: EventSink | null = null;

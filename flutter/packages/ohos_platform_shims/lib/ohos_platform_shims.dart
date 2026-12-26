@@ -6,10 +6,10 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 
-const String kOhosSystemChannelName = 'com.pilipala.marcomovie/ohos_system';
-const String kOhosAvPlayerChannelName = 'com.pilipala.marcomovie/ohos_avplayer';
+const String kOhosSystemChannelName = 'com.pilipala.marcomovie.perf/ohos_system';
+const String kOhosAvPlayerChannelName = 'com.pilipala.marcomovie.perf/ohos_avplayer';
 const String kOhosAvPlayerEventChannelPrefix =
-    'com.pilipala.marcomovie/ohos_avplayer/events/';
+    'com.pilipala.marcomovie.perf/ohos_avplayer/events/';
 
 String ohosAvPlayerEventChannelName(int playerId) =>
     '$kOhosAvPlayerEventChannelPrefix$playerId';
@@ -71,7 +71,7 @@ class OhosPackageMetadata {
   factory OhosPackageMetadata.fromMap(Map<Object?, Object?> raw) {
     return OhosPackageMetadata(
       appName: raw['appName']?.toString() ?? 'Marco Movie',
-      packageName: raw['packageName']?.toString() ?? 'com.pilipala.marcomovie',
+      packageName: raw['packageName']?.toString() ?? 'com.pilipala.marcomovie.perf',
       version: raw['version']?.toString() ?? '0.1.0',
       buildNumber: raw['buildNumber']?.toString() ?? '1000001',
     );

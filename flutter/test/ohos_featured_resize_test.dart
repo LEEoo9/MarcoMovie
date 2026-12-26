@@ -101,9 +101,9 @@ void main() {
     });
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    const av = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+    const av = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
     const events =
-        EventChannel('com.pilipala.marcomovie/ohos_avplayer/events/68');
+        EventChannel('com.pilipala.marcomovie.perf/ohos_avplayer/events/68');
     final opened = <MethodCall>[];
     messenger.setMockStreamHandler(
         events, MockStreamHandler.inline(onListen: (_, __) {}));

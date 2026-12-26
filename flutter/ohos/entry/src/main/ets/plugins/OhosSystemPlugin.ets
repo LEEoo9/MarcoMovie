@@ -30,8 +30,8 @@ import {
   OhosSecureStorageDeps
 } from './OhosSecureCredentialEngine';
 
-const CHANNEL_NAME: string = 'com.pilipala.marcomovie/ohos_system';
-const REMOTE_KEY_CHANNEL_NAME: string = 'com.pilipala.marcomovie/ohos_remote';
+const CHANNEL_NAME: string = 'com.pilipala.marcomovie.perf/ohos_system';
+const REMOTE_KEY_CHANNEL_NAME: string = 'com.pilipala.marcomovie.perf/ohos_remote';
 const OHOS_REMOTE_KEY_EVENT_NAME: string = 'MARCO_OHOS_REMOTE_KEY_EVENT';
 const PATH_PROVIDER_CHANNEL: string = 'plugins.flutter.io/path_provider';
 const SHARED_PREFS_CHANNEL: string = 'plugins.flutter.io/shared_preferences';
@@ -514,7 +514,7 @@ export class OhosSystemPlugin implements FlutterPlugin, AbilityAware, MethodCall
     );
     const info: Record<string, string> = {
       'appName': 'Marco Movie',
-      'packageName': String(bundleInfo.name ?? 'com.pilipala.marcomovie'),
+      'packageName': String(bundleInfo.name ?? 'com.pilipala.marcomovie.perf'),
       'version': String(bundleInfo.versionName ?? '0.2.0'),
       'buildNumber': String(bundleInfo.versionCode ?? 1000006)
     };

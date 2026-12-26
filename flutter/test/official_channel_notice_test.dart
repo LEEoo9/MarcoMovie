@@ -220,7 +220,7 @@ void main() {
     OhosRuntime.resetForTesting();
     PackageInfo.setMockInitialValues(
       appName: 'Marco Movie',
-      packageName: 'com.pilipala.marcomovie',
+      packageName: 'com.pilipala.marcomovie.perf',
       version: '0.7.7',
       buildNumber: '100',
       buildSignature: '',

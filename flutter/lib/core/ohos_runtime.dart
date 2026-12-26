@@ -133,7 +133,7 @@ class _OhosFoldLifecycle extends WidgetsBindingObserver {
 /// First-party bridge to `OhosSystemPlugin.ets` on HarmonyOS NEXT (`ohos`).
 class OhosRuntime {
   static const MethodChannel systemChannel =
-      MethodChannel('com.pilipala.marcomovie/ohos_system');
+      MethodChannel('com.pilipala.marcomovie.perf/ohos_system');
 
   static final foldGeometry = ValueNotifier<OhosFoldGeometry?>(null);
   static final _foldLifecycle = _OhosFoldLifecycle();

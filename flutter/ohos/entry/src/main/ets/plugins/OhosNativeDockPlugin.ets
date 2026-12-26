@@ -42,7 +42,7 @@ export class OhosNativeDockPlugin implements FlutterPlugin, AbilityAware, Method
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
-    this.channel = new MethodChannel(binding.getBinaryMessenger(), 'com.pilipala.marcomovie/ohos_dock');
+    this.channel = new MethodChannel(binding.getBinaryMessenger(), 'com.pilipala.marcomovie.perf/ohos_dock');
     this.channel.setMethodCallHandler(this);
     this.bind();
   }

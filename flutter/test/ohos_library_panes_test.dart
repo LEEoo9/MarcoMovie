@@ -88,9 +88,9 @@ void main() {
             headers: {'content-type': 'application/json; charset=utf-8'});
       }));
       final calls = <MethodCall>[];
-      const av = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+      const av = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
       const events =
-          EventChannel('com.pilipala.marcomovie/ohos_avplayer/events/78');
+          EventChannel('com.pilipala.marcomovie.perf/ohos_avplayer/events/78');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       late MockStreamHandlerEventSink native;

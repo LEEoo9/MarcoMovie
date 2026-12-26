@@ -758,7 +758,7 @@ void main() {
         });
         PackageInfo.setMockInitialValues(
           appName: 'Marco Movie',
-          packageName: 'com.pilipala.marcomovie',
+          packageName: 'com.pilipala.marcomovie.perf',
           version: '0.7.10',
           buildNumber: '110',
           buildSignature: '',
@@ -1268,7 +1268,7 @@ void main() {
         });
         PackageInfo.setMockInitialValues(
           appName: 'Marco Movie',
-          packageName: 'com.pilipala.marcomovie',
+          packageName: 'com.pilipala.marcomovie.perf',
           version: '0.7.10',
           buildNumber: '110',
           buildSignature: '',

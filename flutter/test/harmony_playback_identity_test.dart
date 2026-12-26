@@ -19,7 +19,7 @@ import 'package:marco_movie/ui/tv/tv_living_room_shell.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const _av = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+const _av = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -250,7 +250,7 @@ void main() {
           headers: {'content-type': 'application/json; charset=utf-8'});
     }));
     const events =
-        EventChannel('com.pilipala.marcomovie/ohos_avplayer/events/13');
+        EventChannel('com.pilipala.marcomovie.perf/ohos_avplayer/events/13');
     late MockStreamHandlerEventSink native;
     messenger.setMockStreamHandler(events,
         MockStreamHandler.inline(onListen: (_, sink) {

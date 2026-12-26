@@ -43,7 +43,7 @@ extension VideoKernelPlayerStateX on PlayerState {
 /// rendering frames zero-copy through Flutter's GPU `TextureRegistry`.
 class OhosPlatformPlayer extends PlatformPlayer {
   static const MethodChannel _channel =
-      MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+      MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
 
   /// Exact playback speed tiers executable by HarmonyOS NEXT API 12 `@kit.MediaKit` `AVPlayer`.
   static const List<double> supportedSpeeds = <double>[
@@ -138,7 +138,7 @@ class OhosPlatformPlayer extends PlatformPlayer {
     if (_release != null) return;
     _textureId.value = (res?['textureId'] as num?)?.toInt() ?? pid;
     final channel =
-        EventChannel('com.pilipala.marcomovie/ohos_avplayer/events/$pid');
+        EventChannel('com.pilipala.marcomovie.perf/ohos_avplayer/events/$pid');
     _eventSubscription = channel.receiveBroadcastStream().listen(
       handleNativeEvent,
       onError: (Object error) {

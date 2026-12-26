@@ -219,7 +219,7 @@ class PrepareOhosTests(unittest.TestCase):
         self.assertIn("entry", module_names)
 
         app_cfg = prepare_ohos.load_json5(ohos_dir / "AppScope" / "app.json5")["app"]
-        self.assertEqual(app_cfg["bundleName"], "com.pilipala.marcomovie")
+        self.assertEqual(app_cfg["bundleName"], "com.pilipala.marcomovie.perf")
         self.assertEqual(app_cfg["vendor"], "Pilipala")
 
         entry_profile = prepare_ohos.load_json5(ohos_dir / "entry" / "build-profile.json5")
@@ -316,8 +316,8 @@ class PrepareOhosTests(unittest.TestCase):
             FLUTTER_DIR / "packages" / "ohos_platform_shims" / "lib" / "ohos_platform_shims.dart"
         ).read_text(encoding="utf-8")
 
-        self.assertIn("com.pilipala.marcomovie/ohos_system", sys_plugin)
-        self.assertIn("com.pilipala.marcomovie/ohos_system", dart_shim)
+        self.assertIn("com.pilipala.marcomovie.perf/ohos_system", sys_plugin)
+        self.assertIn("com.pilipala.marcomovie.perf/ohos_system", dart_shim)
         expected_system_methods = (
             "getDeviceProfile",
             "getDirectories",
@@ -355,9 +355,9 @@ class PrepareOhosTests(unittest.TestCase):
         self.assertIn("await fs.read(", sys_plugin)
         self.assertIn("await fs.write(", sys_plugin)
 
-        self.assertIn("com.pilipala.marcomovie/ohos_avplayer", av_plugin)
-        self.assertIn("com.pilipala.marcomovie/ohos_avplayer/events/", av_plugin)
-        self.assertIn("com.pilipala.marcomovie/ohos_avplayer", dart_shim)
+        self.assertIn("com.pilipala.marcomovie.perf/ohos_avplayer", av_plugin)
+        self.assertIn("com.pilipala.marcomovie.perf/ohos_avplayer/events/", av_plugin)
+        self.assertIn("com.pilipala.marcomovie.perf/ohos_avplayer", dart_shim)
         expected_av_methods = (
             "create",
             "open",
@@ -439,7 +439,7 @@ class PrepareOhosTests(unittest.TestCase):
         ) -> None:
             module_doc = {
                 "app": {
-                    "bundleName": "com.pilipala.marcomovie",
+                    "bundleName": "com.pilipala.marcomovie.perf",
                     "icon": "$media:app_icon",
                     "versionName": "0.1.2",
                     "versionCode": 1000003,
@@ -461,7 +461,7 @@ class PrepareOhosTests(unittest.TestCase):
             }
             with zipfile.ZipFile(dst, "w", compression=zipfile.ZIP_DEFLATED) as zf:
                 zf.writestr("module.json", json.dumps(module_doc))
-                abc = b"PANDA\0\0\0com.pilipala.marcomovie/ohos_dock\0"
+                abc = b"PANDA\0\0\0com.pilipala.marcomovie.perf/ohos_dock\0"
                 zf.writestr("ets/modules.abc", abc if stale_dock else abc + b"barFloatingStyle\0")
                 for resource, master in prepare_ohos.HAP_BRAND_MASTERS.items():
                     data = master.read_bytes()

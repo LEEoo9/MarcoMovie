@@ -76,7 +76,7 @@ void main() {
             200,
             headers: {'content-type': 'application/json; charset=utf-8'})));
 
-    const channel = MethodChannel('com.pilipala.marcomovie/ohos_dock');
+    const channel = MethodChannel('com.pilipala.marcomovie.perf/ohos_dock');
     final messenger = tester.binding.defaultBinaryMessenger;
     var session = 0;
     var state = <Object?, Object?>{};

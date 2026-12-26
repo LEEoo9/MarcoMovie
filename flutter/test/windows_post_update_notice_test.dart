@@ -236,7 +236,7 @@ void main() {
 
         PackageInfo.setMockInitialValues(
           appName: 'Marco Movie',
-          packageName: 'com.pilipala.marcomovie',
+          packageName: 'com.pilipala.marcomovie.perf',
           version: '0.7.3',
           buildNumber: '80',
           buildSignature: '',
@@ -328,7 +328,7 @@ void main() {
         await tester.pumpAndSettle();
         PackageInfo.setMockInitialValues(
           appName: 'Marco Movie',
-          packageName: 'com.pilipala.marcomovie',
+          packageName: 'com.pilipala.marcomovie.perf',
           version: '0.7.4',
           buildNumber: '81',
           buildSignature: '',
@@ -352,7 +352,7 @@ void main() {
         debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
         PackageInfo.setMockInitialValues(
           appName: 'Marco Movie',
-          packageName: 'com.pilipala.marcomovie',
+          packageName: 'com.pilipala.marcomovie.perf',
           version: '0.7.3',
           buildNumber: '80',
           buildSignature: '',

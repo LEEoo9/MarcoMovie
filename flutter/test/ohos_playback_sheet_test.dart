@@ -30,7 +30,7 @@ void main() {
 
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    const av = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+    const av = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
     final opens = <String>[];
     final switches = <Completer<bool?>>[];
     messenger.setMockMethodCallHandler(av, (call) async {

@@ -193,7 +193,7 @@ void main() {
         .setMockMethodCallHandler(OhosRuntime.systemChannel, null);
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.pilipala.marcomovie/ohos_avplayer'),
+          const MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer'),
           null,
         );
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -327,7 +327,7 @@ void main() {
   group('OhosPlatformPlayer & VideoKernel Bridge', () {
     testWidgets('opens stream with headers, processes native events, and renders Texture', (tester) async {
       OhosRuntime.debugIsOhosOverride = true;
-      const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+      const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
       final calls = <MethodCall>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(avChannel, (call) async {
@@ -408,7 +408,7 @@ void main() {
 
     test('passes preferredHdr/preferredBufferDuration and handles audio/subtitle track selection + deselectTrack', () async {
       OhosRuntime.debugIsOhosOverride = true;
-      const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+      const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
       final calls = <MethodCall>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(avChannel, (call) async {
@@ -600,7 +600,7 @@ void main() {
       OhosRuntime.debugDeviceTypeOverride = 'tv';
 
       // Verify PlayerScreen TV remote tap-to-seek integration with OhosPlatformPlayer
-      const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+      const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
       final seekTargets = <int>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(avChannel, (call) async {
@@ -844,7 +844,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+      const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
       final calls = <MethodCall>[];
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(avChannel, (call) async {
@@ -1358,7 +1358,7 @@ void main() {
           if (call.method == 'getPackageInfo') {
             return <String, String>{
               'appName': 'Marco Movie',
-              'packageName': 'com.pilipala.marcomovie',
+              'packageName': 'com.pilipala.marcomovie.perf',
               'version': installedVersion,
               'buildNumber': '1000002',
             };
@@ -1553,7 +1553,7 @@ void main() {
         final group = LiveGroup(name: '测试分组', channels: [chA, chB]);
 
         final openCalls = <Map<String, dynamic>>[];
-        const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+        const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(avChannel, (call) async {
           if (call.method == 'create') {
@@ -1763,7 +1763,7 @@ void main() {
 
         final calls = <MethodCall>[];
         var failNextOpenWithHeaderError = false;
-        const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+        const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(avChannel, (call) async {
           calls.add(call);
@@ -2417,7 +2417,7 @@ http://127.0.0.1:18080/b1.m3u8
           if (call.method == 'getPackageInfo') {
             return <String, String>{
               'appName': 'Marco Movie',
-              'packageName': 'com.pilipala.marcomovie',
+              'packageName': 'com.pilipala.marcomovie.perf',
               'version': '0.1.1',
               'buildNumber': '1000002',
             };
@@ -2441,7 +2441,7 @@ http://127.0.0.1:18080/b1.m3u8
 
         final avCalls = <MethodCall>[];
         OhosPlatformPlayer? activeOhosPlayer;
-        const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+        const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(avChannel, (call) async {
           avCalls.add(call);
@@ -2734,7 +2734,7 @@ http://127.0.0.1:18080/b1.m3u8
 
   group('Round-2 HarmonyOS Review Rework Regressions', () {
     tearDown(() {
-      const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+      const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(avChannel, null);
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -2746,7 +2746,7 @@ http://127.0.0.1:18080/b1.m3u8
     testWidgets(
       'R2-2 distinguishes silent stall failover, 10s mid-playback terminal error, and explicit user pause',
       (tester) async {
-        const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+        const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
         final chA = const LiveChannel(
           name: '测试频道A',
           group: '央视频道',
@@ -3001,7 +3001,7 @@ http://127.0.0.1:18080/b1.m3u8
           if (call.method == 'getPackageInfo') {
             return <String, String>{
               'appName': 'Marco Movie',
-              'packageName': 'com.pilipala.marcomovie',
+              'packageName': 'com.pilipala.marcomovie.perf',
               'version': '0.1.2',
               'buildNumber': '1000003',
             };
@@ -3696,7 +3696,7 @@ http://127.0.0.1:18080/b1.m3u8
     testWidgets(
       'R3-1 healthy live stream rendering startRenderFrame without timeUpdate progress is never falsely switched',
       (tester) async {
-        const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+        const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
         SharedPreferences.setMockInitialValues({});
         final storage = await StorageService.init();
         OhosRuntime.debugIsOhosOverride = true;
@@ -3789,7 +3789,7 @@ http://127.0.0.1:18080/b1.m3u8
     testWidgets(
       'R3-2 paused live stream ignores auto-recovery on late error and cleanly reopens when user explicitly resumes',
       (tester) async {
-        const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+        const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
         SharedPreferences.setMockInitialValues({});
         final storage = await StorageService.init();
         OhosRuntime.debugIsOhosOverride = true;
@@ -3889,7 +3889,7 @@ http://127.0.0.1:18080/b1.m3u8
     testWidgets(
       'R4-1 paused live stream keeps pause intent across delayed playing=true -> playing=false -> error and only reopens on user continue',
       (tester) async {
-        const avChannel = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
+        const avChannel = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
         SharedPreferences.setMockInitialValues({});
         final storage = await StorageService.init();
         OhosRuntime.debugIsOhosOverride = true;

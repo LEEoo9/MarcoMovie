@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.pilipala.marcomovie",
+    "bundleName": "com.pilipala.marcomovie.perf",
     "vendor": "Pilipala",
     "versionCode": 1000010,
     "versionName": "0.2.4",

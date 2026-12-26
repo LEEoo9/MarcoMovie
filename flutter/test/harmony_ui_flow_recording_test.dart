@@ -295,8 +295,8 @@ class _Recorder {
   }
 }
 
-const _av = MethodChannel('com.pilipala.marcomovie/ohos_avplayer');
-const _events = EventChannel('com.pilipala.marcomovie/ohos_avplayer/events/27');
+const _av = MethodChannel('com.pilipala.marcomovie.perf/ohos_avplayer');
+const _events = EventChannel('com.pilipala.marcomovie.perf/ohos_avplayer/events/27');
 
 class _Channel {
   _Channel(this.rec);

@@ -1002,7 +1002,7 @@ void main() {
       (tester) async {
       PackageInfo.setMockInitialValues(
         appName: 'Marco Movie',
-        packageName: 'com.pilipala.marcomovie',
+        packageName: 'com.pilipala.marcomovie.perf',
         version: '0.7.11',
         buildNumber: '104',
         buildSignature: '',
@@ -1041,7 +1041,7 @@ void main() {
       OnboardingPrefs.debugEnablePostUpdateAutoPopInTest = true;
       PackageInfo.setMockInitialValues(
         appName: 'Marco Movie',
-        packageName: 'com.pilipala.marcomovie',
+        packageName: 'com.pilipala.marcomovie.perf',
         version: '0.7.11',
         buildNumber: '104',
         buildSignature: '',
